@@ -1,7 +1,7 @@
 # xstate
 
 xstate is a header-only port of [XState](https://stately.ai/docs/xstate)
-5.33.2's state machines and actors for C++20, one of the libraries of
+5.33.2's state machines and actors for C++23, one of the libraries of
 [webcpp](https://github.com/webcpporg/webcpp).
 
 A machine is data: the JSON config XState's `createMachine` reads, which

@@ -1189,7 +1189,7 @@ on its development build, as XState's own tests do.
 See <<overview,Overview>> and <<testing-xstate,How xstate is tested>>.
 
 [[glossary-xstate]]xstate::
-The port of XState's machines and actors: a header-only {cpp}20 library
+The port of XState's machines and actors: a header-only {cpp}23 library
 that loads a machine from the JSON config XState's `createMachine` takes, and
 runs it through XState's pure functions or as an actor. It has two layers,
 the <<glossary-machine-core,machine core>> and the

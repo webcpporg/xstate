@@ -29,7 +29,7 @@ A host in control:: The program that runs a machine may not have written
 it, and stays in charge of it all the same: of the work an event may cost,
 of time, of what a failure becomes and of every effect on the world, with
 the same run for the same inputs.
-A library in Boost's manner:: Portable to every {cpp}20 compiler and to
+A library in Boost's manner:: Portable to every {cpp}23 compiler and to
 WebAssembly, usable in every build a program makes, one without exceptions
 included, and built, tested and documented as Boost's libraries are.
 
@@ -109,7 +109,7 @@ travels in an emitted event (<<differences-custom>>).
 xstate is headers, as xactor is, and nothing of either is built, versioned
 or linked. The first chapter gives the first reason, portability
 (<<introduction-header-only>>): the same headers build the same way with
-every {cpp}20 compiler, natively and for WebAssembly, with no binary to
+every {cpp}23 compiler, natively and for WebAssembly, with no binary to
 match to each. Two more follow:
 
 * *The program's flags are the library's.* The headers are compiled with
@@ -152,7 +152,8 @@ link:{webcpp-libs}/xactor/{webcpp-page}#webcpp-xactor-errc[`xactor::errc`],
   library as well: an implementation may return the code its own call
   failed with, and the snapshot keeps it as it is.
 
-The alternatives fall short. `std::expected` is {cpp}23, and xstate is
+The alternatives fall short. `std::expected` is not in every lane's standard
+library (Clang 18 on libstdc{plus}{plus} 14 has none), and xstate was written for
 {cpp}20. Boost.System's `result` is the type Boost.JSON's own checking
 accessors, such as `try_at`, return. And a failure carried by an exception
 would not reach a caller in the builds xstate is made for.

@@ -10,7 +10,7 @@
 https://stately.ai/docs/xstate[XState] is Stately's library of state
 machines, statecharts and actors for JavaScript and TypeScript. It models
 logic as event-driven state machines, and runs them as actors that send each
-other events. xstate ports XState 5.33.2 to {cpp}20, header-only, in the
+other events. xstate ports XState 5.33.2 to {cpp}23, header-only, in the
 namespace `webcpp::xstate`. Its machines are the ones a person writes for
 XState: a config is JSON with the shape of XState's, loaded when the program
 runs rather than compiled into it. xstate runs a machine as XState does,
@@ -135,7 +135,7 @@ with flags of its own, without exceptions or with a sanitizer, needs no
 second build of the library.
 
 The reason is portability. The same headers build the same way wherever a
-{cpp}20 compiler does, natively or as a WebAssembly component, with no build
+{cpp}23 compiler does, natively or as a WebAssembly component, with no build
 of their own to port to each target and no binary to match to each
 compiler. Every program of this documentation is built and run natively,
 with GCC, Clang and MSVC, and for wasm32-wasip2 and wasm32-wasip3 with the
@@ -521,7 +521,7 @@ builds all four for machines (<<xstate-on-xactor>>).
 [#overview-requirements]
 == Requirements
 
-* *A {cpp}20 compiler.* xstate's tests and examples are built and run
+* *A {cpp}23 compiler.* xstate's tests and examples are built and run
   natively, and for wasm32-wasip2 and wasm32-wasip3 with the Clang of
   wasi-sdk, under wasmtime (<<testing-targets>>).
 * *xstate's headers and xactor's*, `libs/xstate/include` and

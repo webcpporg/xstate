@@ -562,7 +562,7 @@ The {n-tests-native} tests, natively: the lightweight_test programs, the
 {n-boost-test-suites} Boost.Test suites that run the ported cases, each of
 the {n-headers} public headers compiled alone, and `core_alone` and
 `user_aggregates`, which must compile (<<testing-suites>>). It needs a
-{cpp}20 compiler and Boost's
+{cpp}23 compiler and Boost's
 headers, and no Node.
 
 `b2 libs/xstate/example`::
@@ -644,7 +644,7 @@ run natively; every other test, and every example, runs on native, wasip2
 and wasip3.
 
 The continuous integration runs xstate's tests and examples in lanes, one
-toolset each: GCC 14 and 15, Clang 18 and 22, Apple Clang, MSVC 14.3 and
+toolset each: GCC 14 and 15, Clang 18 and 22, Apple Clang, MSVC
 14.5, and wasip2 and wasip3. On Linux, GCC and Clang build with libstdc{plus}{plus},
 the system's standard library there, so the lanes `clang-linux-18` and
 `clang-linux-22` run xstate with Clang on libstdc{plus}{plus}. Each lane builds from

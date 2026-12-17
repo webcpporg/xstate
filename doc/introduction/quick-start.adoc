@@ -29,7 +29,7 @@ as `toggle.cpp`, this command builds it:
 
 [source,bash]
 ----
-clang++ -std=c++20 -I libs/xstate/include -I libs/config/include toggle.cpp \
+clang++ -std=c++23 -I libs/xstate/include -I libs/config/include toggle.cpp \
     tools/boost_json.cpp -o toggle
 ----
 
@@ -50,7 +50,7 @@ defect, never a condition:
 
 [source,bash]
 ----
-clang++ -std=c++20 -fno-exceptions -DBOOST_NO_EXCEPTIONS -I libs/xstate/include \
+clang++ -std=c++23 -fno-exceptions -DBOOST_NO_EXCEPTIONS -I libs/xstate/include \
     -I libs/config/include toggle.cpp tools/boost_json.cpp tools/throw_exception.cpp \
     -o toggle
 ----
