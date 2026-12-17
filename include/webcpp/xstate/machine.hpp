@@ -604,8 +604,7 @@ inline result<delay_ref> delay_of(const implementations& registry, std::string_v
         }
         return delay_ref{value};
     }
-    if (!key.empty() &&
-        std::string_view("0123456789.-+").find(key.front()) != std::string_view::npos) {
+    if (!key.empty() && std::string_view("0123456789.-+").contains(key.front())) {
         return failure<delay_ref>(errc::invalid_config);
     }
     if (!registry.delays.contains(key)) {
