@@ -29,7 +29,7 @@ A host in control:: The program that runs a machine may not have written
 it, and stays in charge of it all the same: of the work an event may cost,
 of time, of what a failure becomes and of every effect on the world, with
 the same run for the same inputs.
-A library in Boost's manner:: Portable to every {cpp}20 compiler and to
+A library in Boost's manner:: Portable to every {cpp}23 compiler and to
 WebAssembly, usable in every build a program makes, one without exceptions
 included, and built, tested and documented as Boost's libraries are.
 
@@ -109,7 +109,7 @@ travels in an emitted event (<<differences-custom>>).
 xstate is headers, as xactor is, and nothing of either is built, versioned
 or linked. The first chapter gives the first reason, portability
 (<<introduction-header-only>>): the same headers build the same way with
-every {cpp}20 compiler, natively and for WebAssembly, with no binary to
+every {cpp}23 compiler, natively and for WebAssembly, with no binary to
 match to each. Two more follow:
 
 * *The program's flags are the library's.* The headers are compiled with
@@ -120,12 +120,9 @@ match to each. Two more follow:
   a header in any case
   (link:{webcpp-libs}/xactor/{webcpp-page}#xactor-model[xactor's model]).
 
-The one part a program compiles is Boost.JSON's definitions: one of its
-translation units includes `<boost/json/src.hpp>`, which is how Boost.JSON
-itself is used without a compiled library (<<overview-requirements>>).
-Boost.System and Boost.Asio are headers too, so no Boost library is built,
-neither by a program nor by webcpp, whose Boost.Test suites use its
-header-only form.
+Boost.System and Boost.Asio are headers too. webcpp compiles Boost.JSON
+and Boost.Charconv once per variant, so their target and exception settings
+match the program's (<<overview-requirements>>).
 
 The cost is compile time: each translation unit compiles what it includes.
 A program that only steps machines includes `<webcpp/xstate.hpp>` alone,
@@ -152,10 +149,10 @@ link:{webcpp-libs}/xactor/{webcpp-page}#webcpp-xactor-errc[`xactor::errc`],
   library as well: an implementation may return the code its own call
   failed with, and the snapshot keeps it as it is.
 
-The alternatives fall short. `std::expected` is {cpp}23, and xstate is
-{cpp}20. Boost.System's `result` is the type Boost.JSON's own checking
-accessors, such as `try_at`, return. And a failure carried by an exception
-would not reach a caller in the builds xstate is made for.
+{cpp}23 offers `std::expected`. xstate keeps Boost.System's `result` because
+Boost.JSON's checked accessors, such as `try_at`, already return it. This lets
+callers use one result interface across the two libraries, including in
+builds without exceptions.
 
 The cost: an `error_code` carries no value, where XState's implementation
 may throw any value. A machine child that fails in an implementation tells
@@ -315,8 +312,8 @@ library of webcpp is, so that people who know these tools can review it:
 * *Boost.Core's lightweight_test runs the tests,* a header of its own, so
   that a test runs as it is on every target, and in a user's build without
   exceptions; Boost.Test runs the {n-boost-test-suites} suites that register
-  a test case for each ported case, natively, in its header-only form, so
-  the build compiles no Boost library (<<testing-suites>>).
+  a test case for each ported case, natively, in its header-only form
+  (<<testing-suites>>).
 * *Every target is tested.* The tests and the examples run natively and for
   wasm32-wasip2 and wasm32-wasip3, each with exceptions, and the lint
   compiles every public header, and every test and example, without them, so

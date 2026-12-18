@@ -18,28 +18,25 @@ of the repository, and the output under it is what that program printed.
 [#quick-start-installing]
 === Installing xstate
 
-xstate is header-only, so installing it puts directories on a program's
-include path, and nothing is built but the program
-(<<overview-requirements>> lists what the program provides). In a webcpp
-checkout they are `libs/xstate/include`, webcpp's configuration,
-`libs/config/include`, and, for the actor layer, `libs/xactor/include`,
-beside Boost 1.92's headers. From the root of the checkout, with the program
-of the next two sections, `libs/xstate/example/xstate/qs_toggle.cpp`, copied
-as `toggle.cpp`, this command builds it:
+xstate is header-only. Its programs also compile Boost.JSON and
+Boost.Charconv (<<overview-requirements>>). For a manual build, set
+`BOOST_SOURCE` to the unpacked Boost 1.93.0 source archive, including its
+`boost` and `libs` directories. From the root of a webcpp checkout, copy
+`libs/xstate/example/xstate/qs_toggle.cpp`, the program of the next two
+sections, to `toggle.cpp` and build it with:
 
 [source,bash]
 ----
-clang++ -std=c++20 -I libs/xstate/include -I libs/config/include toggle.cpp \
-    tools/boost_json.cpp -o toggle
+clang++ -std=c++23 -isystem "$BOOST_SOURCE" -I libs/xstate/include \
+    -I libs/config/include toggle.cpp tools/boost_json.cpp \
+    -DBOOST_CHARCONV_SOURCE=1 -DBOOST_CHARCONV_NO_LIB=1 \
+    "$BOOST_SOURCE"/libs/charconv/src/*.cpp -o toggle
 ----
 
 `tools/boost_json.cpp` is the one translation unit that includes
-`<boost/json/src.hpp>`; without it the link misses Boost.JSON's
-definitions. A compiler that does not find Boost on its default include path
-is given Boost's `include` directory with `-isystem`, which makes Boost's
-headers system headers, so the compiler's warnings stay on the program's own
-code: for Homebrew's Boost, the one under `/opt/homebrew/opt/boost`. A
-program that uses the actor layer adds `-I libs/xactor/include`. GCC takes
+`<boost/json/src.hpp>`. Boost.JSON uses Boost.Charconv to format floating-point
+numbers. The command compiles its definitions from the same Boost tree.
+A program that uses the actor layer adds `-I libs/xactor/include`. GCC takes
 the same options.
 
 Without exceptions, the program also needs a definition of
@@ -50,9 +47,11 @@ defect, never a condition:
 
 [source,bash]
 ----
-clang++ -std=c++20 -fno-exceptions -DBOOST_NO_EXCEPTIONS -I libs/xstate/include \
-    -I libs/config/include toggle.cpp tools/boost_json.cpp tools/throw_exception.cpp \
-    -o toggle
+clang++ -std=c++23 -isystem "$BOOST_SOURCE" -I libs/xstate/include \
+    -I libs/config/include toggle.cpp tools/boost_json.cpp \
+    -DBOOST_CHARCONV_SOURCE=1 -DBOOST_CHARCONV_NO_LIB=1 \
+    "$BOOST_SOURCE"/libs/charconv/src/*.cpp \
+    -fno-exceptions -DBOOST_NO_EXCEPTIONS tools/throw_exception.cpp -o toggle
 ----
 
 A program built with exceptions on needs none of `-fno-exceptions`,
@@ -67,8 +66,8 @@ other program of `libs/xstate/example/`, runs each, and compares what it
 prints with the output this page shows, which is the `<name>.expected`
 beside it (<<testing>>). A b2 project uses xstate through
 `/webcpp/xstate//xstate`, which adds xstate's headers, xactor's, Boost's,
-and Boost.JSON's definitions, compiled once per variant, to whatever names
-it:
+and the definitions of Boost.JSON and Boost.Charconv, compiled once per
+variant, to whatever names it:
 
 [listing]
 ----

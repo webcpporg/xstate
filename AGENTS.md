@@ -25,7 +25,8 @@ holds only what is specific to xstate.
   on xactor. `meta/include-boundaries.json` declares the boundary, and the
   lint fails an include that crosses it, by file and line. `build.jam`'s
   target `/webcpp/xstate//xstate` brings xactor for the actor layer, and
-  Boost.JSON's definitions, `/webcpp//boost_json`, for both.
+  Boost.JSON's definitions, `/webcpp//boost_json`, for both. This target
+  links Boost.Charconv for Boost.JSON's serializer.
 - **Errors are values.** Every operation that can fail returns `result<T>`,
   whose errors are of the category `webcpp.xstate`, except where the actor
   layer refuses a call as xactor would, with xactor's own errors, of the

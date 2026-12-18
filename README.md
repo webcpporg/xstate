@@ -1,7 +1,7 @@
 # xstate
 
 xstate is a header-only port of [XState](https://stately.ai/docs/xstate)
-5.33.2's state machines and actors for C++20, one of the libraries of
+5.33.2's state machines and actors for C++23, one of the libraries of
 [webcpp](https://github.com/webcpporg/webcpp).
 
 A machine is data: the JSON config XState's `createMachine` reads, which
@@ -15,8 +15,8 @@ receives its events, invokes and spawns children, takes input and gives
 output.
 
 The library has two layers. `<webcpp/xstate.hpp>` is the machine core, which
-needs Boost's headers, Boost.JSON and webcpp's configuration, config, and
-nothing else. `<webcpp/xstate/actors.hpp>` adds the actor layer, which needs
+needs Boost's headers, Boost.JSON, its dependency Boost.Charconv and webcpp's
+configuration, config. `<webcpp/xstate/actors.hpp>` adds the actor layer, which needs
 xactor too. Every name is in the namespace `webcpp::xstate`. xstate throws
 nothing and reports every error as a value, so its headers compile without
 exceptions, which the lint checks by compiling every public header, and
@@ -86,6 +86,7 @@ developed inside Boost:
 
     git clone --recursive https://github.com/webcpporg/webcpp
     cd webcpp
+    bash tools/ci/actions/boost/install.sh source .local/boost-source
     b2 libs/xstate/test libs/xstate/example
 
 builds the tests and the examples natively, runs every example and compares
@@ -94,7 +95,9 @@ its output with the `.expected` file beside it.
 `toolset=clang-wasip3 testing.launcher=wasmtime` do the same for WASI, with
 the toolsets that `user-config.jam` registers against wasi-sdk. A b2 project
 uses xstate through `/webcpp/xstate//xstate`, which adds xstate's headers,
-xactor's, Boost's, and Boost.JSON's definitions, compiled once per variant.
+xactor's, Boost's, and the definitions of Boost.JSON and Boost.Charconv,
+compiled once per variant. Use Boost 1.93.0 headers with the source tree
+installed by the command above.
 
 ## The oracle lane
 

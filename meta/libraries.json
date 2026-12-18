@@ -5,7 +5,7 @@
     "description": "A header-only port of XState's state machines and actors: machines read from XState's JSON config, stepped by XState's pure functions or run as actors on xactor.",
     "category": ["State"],
     "maintainers": ["R <github.overboard312@passmail.net>"],
-    "cxxstd": "20",
+    "cxxstd": "23",
     "port-of": {
         "name": "XState",
         "language": "TypeScript",

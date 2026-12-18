@@ -13,7 +13,7 @@
 :attribute-missing: warn
 
 xstate is a header-only port of https://stately.ai/docs/xstate[XState]
-5.33.2, Stately's library of state machines and actors, to {cpp}20, one of
+5.33.2, Stately's library of state machines and actors, to {cpp}23, one of
 the libraries of https://github.com/webcpporg/webcpp[webcpp]. A machine is
 loaded from the JSON config XState's `createMachine` takes, and run through
 XState's pure functions or as an actor.
